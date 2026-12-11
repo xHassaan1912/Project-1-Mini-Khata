@@ -59,11 +59,15 @@ function renderCustomers() {
     customersBox.innerHTML = "<p class='empty'>No customers yet.</p>";
     return;
   }
-  let html = "<table><tr><th>Name</th><th>Phone</th><th>Limit</th><th>Balance</th></tr>";
+  let html = "<table><tr><th>Name</th><th>Phone</th><th>Limit</th><th>Balance</th><th>Udhaar dates</th></tr>";
   for (let i = 0; i < data.customers.length; i++) {
     const c = data.customers[i];
+    const udhaar = c.transactions.filter(function (t) { return t.type === "udhaar"; });
+    const dates = udhaar.length === 0 ? "—" : udhaar.map(function (t) {
+      return esc(t.date || "No date") + " (" + t.amount + ")";
+    }).join("<br>");
     html += "<tr><td>" + esc(c.name) + "</td><td>" + esc(c.phone) + "</td><td>" +
-      c.limit + "</td><td>" + khata.getBalance(c.phone) + "</td></tr>";
+      c.limit + "</td><td>" + khata.getBalance(c.phone) + "</td><td>" + dates + "</td></tr>";
   }
   html += "</table>";
   customersBox.innerHTML = html;
@@ -80,11 +84,14 @@ function numberValue(id) {
 
 function setToday(id) {
   const input = document.getElementById(id);
-  if (input && input.value === "") {
+  if (input) {
     const now = new Date();
     const month = String(now.getMonth() + 1).padStart(2, "0");
     const day = String(now.getDate()).padStart(2, "0");
-    input.value = now.getFullYear() + "-" + month + "-" + day;
+    const today = now.getFullYear() + "-" + month + "-" + day;
+    if (input.value === "") input.value = today;
+    // R8: udhaar can be today or in the past, never in the future.
+    if (id === "u-date") input.max = today;
   }
 }
 

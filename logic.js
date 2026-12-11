@@ -37,6 +37,27 @@ function createKhata(savedData) {
     return Number.isInteger(amount) && amount > 0;
   }
 
+  // R8: Dates are real calendar dates written as "YYYY-MM-DD".
+  function isRealDate(text) {
+    if (typeof text !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+    const parts = text.split("-");
+    const year = Number(parts[0]);
+    const month = Number(parts[1]);
+    const day = Number(parts[2]);
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year &&
+      date.getMonth() === month - 1 &&
+      date.getDate() === day;
+  }
+
+  // R8: Today's date in the same "YYYY-MM-DD" form. Uses the browser's local date.
+  function todayText() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return now.getFullYear() + "-" + month + "-" + day;
+  }
+
   // R3: Balance = all udhaar minus all payments. Each customer has their own.
   function getBalance(phone) {
     const customer = findCustomer(phone);
@@ -58,6 +79,12 @@ function createKhata(savedData) {
     }
     if (!isGoodAmount(amount)) {
       return { ok: false, error: "Amount must be a whole number of rupees above 0." };
+    }
+    if (!isRealDate(date)) {
+      return { ok: false, error: "Choose a valid udhaar date." };
+    }
+    if (date > todayText()) {
+      return { ok: false, error: "The udhaar date cannot be in the future." };
     }
     if (getBalance(phone) + amount > customer.limit) {
       return { ok: false, error: "This udhaar would go above the customer's limit." };

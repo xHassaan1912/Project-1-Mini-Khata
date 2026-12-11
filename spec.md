@@ -20,6 +20,7 @@ record udhaar and payments correctly and see every customer's balance.
 - R5: A payment cannot be more than the balance.
 - R6: If something is refused, nothing changes and the page shows a clear message.
 - R7: The data is still there after refreshing the page.
+- R8: Every udhaar is saved with a date. The date must be today or a past date; a future date is refused. The customer list shows the date of each udhaar.
 
 ## Edge cases
 (What can go wrong? What should the app do then?)
@@ -32,6 +33,8 @@ record udhaar and payments correctly and see every customer's balance.
 - Payment bigger than the balance: refuse, balance stays the same, show a clear message.
 - Udhaar exactly at the limit: accept.
 - Page refresh: data loads again and balances stay the same.
+- Udhaar date today or in the past: accept and save the date.
+- Missing, invalid or future udhaar date: refuse, nothing changes, show a clear message.
 
 ## Not included
 (What are we NOT building?)
@@ -41,3 +44,4 @@ record udhaar and payments correctly and see every customer's balance.
 
 ## Change log
 - Version 1: first version
+- Version 2: added R8 (udhaar dates, no future dates, dates shown with each customer)

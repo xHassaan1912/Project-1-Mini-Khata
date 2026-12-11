@@ -58,3 +58,32 @@ test("T14 (R7) getData saves the khata and createKhata loads it", () => {
   const k2 = createKhata(k.getData());
   equal(k2.getBalance("0300-1"), 500, "Loaded balance");
 });
+
+// R8 tests (Task 8): udhaar dates, today or past only, dates are saved.
+function dateText(shiftDays) {
+  const d = new Date();
+  d.setDate(d.getDate() + shiftDays);
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() + "-" + month + "-" + day;
+}
+test("T15 (R8) A future udhaar date is refused", () => {
+  const k = shop();
+  refused(k.addUdhaar("0300-1", 100, dateText(1)), "Future date");
+  equal(k.getBalance("0300-1"), 0, "Balance");
+});
+test("T16 (R8) Today and past dates are accepted and saved", () => {
+  const k = shop();
+  accepted(k.addUdhaar("0300-1", 100, dateText(0)), "Today");
+  accepted(k.addUdhaar("0300-1", 200, dateText(-2)), "Past date");
+  const saved = k.getData().customers[0].transactions;
+  equal(saved[0].date, dateText(0), "Today's date");
+  equal(saved[1].date, dateText(-2), "Past date");
+});
+test("T17 (R8) Missing, wrong-format and impossible dates are refused", () => {
+  const k = shop();
+  refused(k.addUdhaar("0300-1", 100, ""), "Missing date");
+  refused(k.addUdhaar("0300-1", 100, "01-12-2026"), "Wrong format");
+  refused(k.addUdhaar("0300-1", 100, "2026-02-30"), "Impossible date");
+  equal(k.getBalance("0300-1"), 0, "Balance");
+});

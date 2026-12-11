@@ -7,3 +7,4 @@
 - [x] Task 5 (R5): Add addPayment(phone, amount, date) and refuse a payment bigger than the balance. Check: T2 passes (1500 minus 500 gives 1000) and T7 passes (payment 1001 is refused).
 - [x] Task 6 (R3, R7): Keep a separate balance for each customer and add getData() to return the data to save. Check: T8 passes (two customers, two balances).
 - [x] Task 7 (R6, R7): Build index.html and ui.js: the forms, the customer list with balances, clear error messages, and save/load with localStorage. Check: refresh the page and the data and balances are still there.
+- [x] Task 8 (R8): Save a date with every udhaar, allow only today or a past date, refuse a future/missing/invalid date, and show each udhaar's date under the customer. Check: T15 (future date refused), T16 (today/past accepted and saved) and T17 (bad date refused) pass; the old T1 to T8 still pass.
