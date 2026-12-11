@@ -25,6 +25,9 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+- Before writing code, say which task number and which rule (R#) the change belongs to.
+
+- Run the tests after every task; never mark a task done until its check passes.
+- Never edit test-tool.js, tests.html, the given tests T1 to T8, or client-brief.md.
+- Keep logic.js free of DOM and localStorage code; put all page and saving code in ui.js.
+- Do not add any feature that is not in client-brief.md or spec.md without asking me first.
